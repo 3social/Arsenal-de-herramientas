@@ -1,0 +1,14 @@
+# Arranque rápido:  cp .env.example .env  →  edita la clave y tu API key  →  docker compose up -d
+services:
+  arsenal:
+    build: .
+    container_name: arsenal
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - arsenal-data:/data
+
+volumes:
+  arsenal-data:

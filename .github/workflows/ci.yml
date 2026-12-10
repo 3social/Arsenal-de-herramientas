@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir imagen
+        run: docker build -t arsenal:ci .
+      - name: Probar que arranca y responde
+        run: |
+          docker run -d --name arsenal -p 3000:3000 -e ARSENAL_KEY=ci -e AI_MOCK=true arsenal:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:3000/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:3000/health
+          docker exec arsenal yt-dlp --version
+          docker logs arsenal

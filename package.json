@@ -1,0 +1,21 @@
+{
+  "name": "arsenal-de-herramientas",
+  "version": "1.0.0",
+  "description": "Guarda los links de herramientas que ves en reels, TikToks, Shorts y GitHub; la IA entiende qué son, qué resuelven y los clasifica. Busca por tema o por problema.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "AI_MOCK=true ARSENAL_KEY=demo DATA_DIR=./data node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["bookmarks", "ai", "reels", "tiktok", "second-brain", "self-hosted", "español"],
+  "author": "FLAMIA",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/3social/arsenal-de-herramientas.git"
+  }
+}
