@@ -158,7 +158,6 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;ove
   <ul>
     <li><b>Android:</b> abre esta página en Chrome → menú ⋮ → <i>Instalar app</i>. Luego en Instagram, TikTok o YouTube toca <i>Compartir → Arsenal</i> y se guarda solo.</li>
     <li><b>iPhone:</b> Safari → Compartir → <i>Agregar a inicio</i>. Para compartir directo, crea un Atajo con la acción “Abrir URLs” apuntando a <code id="shortcutUrl"></code> + el link compartido (las instrucciones paso a paso están en el README).</li>
-    <li><b>WhatsApp o Telegram:</b> si tu instalación los tiene activados, manda el link al bot y te responde con la ficha.</li>
   </ul>
   <h3>Guardar desde la computadora</h3>
   <p>Arrastra este botón a tu barra de favoritos y tócalo en cualquier página: <a class="btn sm" id="bookmarklet" href="#">+ Arsenal</a></p>
@@ -276,7 +275,7 @@ $("#bulkForm").addEventListener("submit",async e=>{e.preventDefault();$("#bulkGo
 const download=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("#helpBtn").onclick=()=>{
-  const f=features;$("#feat").innerHTML=[["IA",f.ai],["Lectura de videos (yt-dlp)",f.ytdlp?"activa":"apagada"],["Transcripción",f.transcribe?"activa":"apagada"],["WhatsApp",f.whatsapp?"activo":"no configurado"],["Telegram",f.telegram?"activo":"no configurado"]].map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join("");
+  const f=features;$("#feat").innerHTML=[["IA",f.ai],["Lectura de videos (yt-dlp)",f.ytdlp?"activa":"apagada"],["Transcripción",f.transcribe?"activa":"apagada"]].map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join("");
   $("#shortcutUrl").textContent=location.origin+"/?url=";
   $("#bookmarklet").href="javascript:location.href='"+location.origin+"/?url='+encodeURIComponent(location.href)";
   $("#helpMsg").textContent="";open("#helpDlg")};

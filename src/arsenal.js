@@ -11,7 +11,6 @@ class Arsenal {
     this.store = store;
     this.queue = [];
     this.running = 0;
-    this.waiters = new Map(); // id -> [callback]
     for (const it of store.all()) if (it.state === 'queued') this.queue.push(it.id);
     setImmediate(() => this.pump());
   }
@@ -40,9 +39,6 @@ class Arsenal {
     this.enqueue(id);
     return it;
   }
-
-  // Avisa cuando una ficha termina de procesarse (lo usan los bots)
-  onDone(id, cb) { if (!this.waiters.has(id)) this.waiters.set(id, []); this.waiters.get(id).push(cb); }
 
   enqueue(id) { if (!this.queue.includes(id)) this.queue.push(id); this.pump(); }
 
@@ -81,9 +77,7 @@ class Arsenal {
       results.push(extra);
     }
     await this.store.save();
-    const cbs = this.waiters.get(id) || [];
-    this.waiters.delete(id);
-    for (const cb of cbs) { try { cb(results, error); } catch (e) { console.error(e); } }
+    return results;
   }
 
   findTwin(name, exceptId) {

@@ -11,8 +11,6 @@ const { searchCatalog } = require('./analyze');
 const { STATUSES, AREAS, PRICES } = require('./constants');
 const { clip, extractUrls, safeEqual, now, uid } = require('./util');
 const { makeIcon } = require('./icon');
-const whatsapp = require('./channels/whatsapp');
-const { startTelegram } = require('./channels/telegram');
 
 function createApp() {
   if (!config.key) {
@@ -30,8 +28,7 @@ function createApp() {
   });
   const features = () => ({
     ai: config.ai.mock ? 'simulada' : config.ai.model,
-    ytdlp: config.ytdlp.enabled, transcribe: config.transcribe.enabled,
-    telegram: !!config.telegram.token, whatsapp: whatsapp.enabled()
+    ytdlp: config.ytdlp.enabled, transcribe: config.transcribe.enabled
   });
 
   // ---------- acciones de la API ----------
@@ -136,11 +133,6 @@ function createApp() {
         if (u.pathname === '/' || u.pathname === '/index.html') return send(res, 200, indexHtml(), 'text/html; charset=utf-8', { 'Content-Security-Policy': CSP });
         return send(res, 404, { error: 'No encontrado' });
       }
-      if (req.method === 'POST' && u.pathname === '/hook/whatsapp') {
-        const body = await readBody(req);
-        const r = await whatsapp.handleWebhook(arsenal, req, body, u.searchParams);
-        return send(res, r.status, r.body);
-      }
       if (req.method === 'POST' && u.pathname === '/api') {
         const ip = clientIp(req);
         const f = fails.get(ip) || { n: 0, at: 0 };
@@ -165,11 +157,10 @@ function createApp() {
 }
 
 if (require.main === module) {
-  const { server, arsenal, store } = createApp();
+  const { server, store } = createApp();
   server.listen(config.port, () => {
     console.log(`[arsenal] ${config.appName} v${config.version} en http://localhost:${config.port} · ${store.all().length} herramientas · IA: ${config.ai.mock ? 'simulada' : config.ai.model}`);
   });
-  startTelegram(arsenal);
   const stop = () => { store.save().finally(() => process.exit(0)); };
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);

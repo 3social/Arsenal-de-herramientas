@@ -13,7 +13,7 @@ Código abierto, en español, se instala en tu propio servidor en minutos y tus 
 
 </details>
 
-> *English summary:* self-hosted, Spanish-first catalog for the tools you discover while scrolling. Share a Reel/TikTok/Short/GitHub/web link and an LLM (any OpenAI-compatible API) identifies the tool, what it solves, and files it. Search by problem in natural language. Docker image, zero npm dependencies, optional WhatsApp (Evolution API) and Telegram capture. MIT.
+> *English summary:* self-hosted, Spanish-first catalog for the tools you discover while scrolling. Share a Reel/TikTok/Short/GitHub/web link and an LLM (any OpenAI-compatible API) identifies the tool, what it solves, and files it. Search by problem in natural language. Docker image, zero npm dependencies. MIT.
 
 ---
 
@@ -24,7 +24,7 @@ Código abierto, en español, se instala en tu propio servidor en minutos y tus 
 - **Une duplicados.** Si tres videos distintos hablan de la misma herramienta, quedan en una sola ficha con los tres links como fuentes.
 - **Búsqueda con IA.** Escribe el problema y te responde con las herramientas de tu catálogo que sirven, por qué y cómo usarlas (incluso combos). También te dice qué tipo de herramienta te falta.
 - **Estados:** por probar, probada, en uso, descartada. Más favoritas y notas por cliente o proyecto.
-- **Captura desde donde estés:** botón *Compartir* en Android, atajo en iPhone, botón en la barra de favoritos de la computadora, **WhatsApp** (Evolution API) o **Telegram**.
+- **Todo entra por la plataforma:** pegas el link y listo. Si quieres, también desde el botón *Compartir* de Android, un atajo de iPhone o un botón en la barra de favoritos, que solo abren la plataforma con el link puesto.
 - **Importa tu historial:** pega un chat de WhatsApp exportado completo y saca todos los links solo.
 - **Sin dependencias de npm,** respaldos diarios automáticos, exportación a JSON y CSV.
 - **Cualquier IA compatible con OpenAI:** OpenAI, OpenRouter, Groq, Together, Ollama o LM Studio.
@@ -32,7 +32,7 @@ Código abierto, en español, se instala en tu propio servidor en minutos y tus 
 ## Cómo funciona
 
 ```
-Link (app, WhatsApp, Telegram, Compartir)
+Link pegado en la plataforma
         │
         ▼
    Cola en segundo plano ──► lee página + caption (yt-dlp) + README + transcripción (opcional)
@@ -97,8 +97,6 @@ ARSENAL_KEY=tu-clave OPENAI_API_KEY=sk-... DATA_DIR=./data npm start
 | **Android** | Abre tu Arsenal en Chrome → menú ⋮ → **Instalar app**. Desde Instagram, TikTok o YouTube: **Compartir → Arsenal**. Se guarda solo. |
 | **iPhone** | Ver [atajo de iPhone](#atajo-de-iphone) abajo. |
 | **Computadora** | En *Ayuda y ajustes* arrastra el botón **+ Arsenal** a la barra de favoritos. Tócalo en cualquier página para guardarla. |
-| **WhatsApp** | Le mandas el link a un número y te responde con la ficha. Ver [WhatsApp](#whatsapp-con-evolution-api). |
-| **Telegram** | Igual, con un bot. Ver [Telegram](#telegram). |
 | **Historial** | *Importar varios* → pega un chat de WhatsApp exportado (Chat → Más → Exportar chat → Sin archivos). |
 
 ### Atajo de iPhone
@@ -131,8 +129,6 @@ Todo se configura con variables de entorno (ver [`.env.example`](.env.example)).
 | `TRANSCRIBE_MODEL` | `whisper-1` | Modelo de transcripción. |
 | `TRANSCRIBE_BASE_URL` / `TRANSCRIBE_API_KEY` | los de la IA | Para transcribir con otro proveedor (por ejemplo Groq, más barato). |
 | `TRANSCRIBE_MAX_SECONDS` | `600` | No transcribe videos más largos. |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ALLOWED_IDS` | — | Activa el bot de Telegram. |
-| `WHATSAPP_*`, `EVOLUTION_*` | — | Activa la captura por WhatsApp. |
 | `DATA_DIR` | `/data` (Docker) | Dónde se guardan los datos y respaldos. |
 | `BACKUPS_TO_KEEP` | `14` | Días de respaldos diarios que se conservan. |
 | `QUEUE_CONCURRENCY` | `2` | Links que se analizan al mismo tiempo. |
@@ -149,39 +145,6 @@ OPENAI_BASE_URL=https://api.groq.com/openai/v1 OPENAI_API_KEY=gsk_...    OPENAI_
 # Ollama en la misma máquina (sin costo, necesita un modelo bueno siguiendo JSON)
 OPENAI_BASE_URL=http://host.docker.internal:11434/v1   OPENAI_MODEL=qwen2.5:14b
 ```
-
----
-
-## WhatsApp con Evolution API
-
-Le mandas un link al número del Arsenal y te responde: *“🧰 ✅ n8n · Automatización — Conecta apps y automatiza procesos…”*. También puedes escribir `buscar clonar voz` y te responde con lo que tienes guardado.
-
-> ⚠️ Una instancia de Evolution API tiene **un solo webhook**. Usa una **instancia dedicada** para el Arsenal (con un número secundario) para no romper otros bots que ya tengas.
-
-1. En Evolution API crea una instancia, por ejemplo `arsenal`, y conéctala escaneando el QR.
-2. En las variables del Arsenal:
-   ```
-   WHATSAPP_WEBHOOK_SECRET=una-cadena-larga-al-azar
-   WHATSAPP_ALLOWED_NUMBERS=50688887777          # tu número con código de país, sin +
-   EVOLUTION_API_URL=https://tu-evolution.ejemplo.com
-   EVOLUTION_API_KEY=la-apikey-de-evolution
-   EVOLUTION_INSTANCE=arsenal
-   ```
-3. En Evolution, configura el webhook de la instancia:
-   - URL: `https://TU-DOMINIO/hook/whatsapp?secret=una-cadena-larga-al-azar`
-   - Evento: `MESSAGES_UPSERT`
-4. Desde tu WhatsApp mándale un link al número de la instancia.
-
-Solo responde a los números de `WHATSAPP_ALLOWED_NUMBERS`. Ignora grupos. Si conectas tu propio número, funciona escribiéndote en el chat contigo mismo.
-
-## Telegram
-
-1. Habla con [@BotFather](https://t.me/BotFather) → `/newbot` → copia el token.
-2. Pon `TELEGRAM_BOT_TOKEN=...` y reinicia.
-3. Escríbele `/start` a tu bot: te responde con tu ID.
-4. Pon `TELEGRAM_ALLOWED_IDS=tu-id` y reinicia.
-
-No necesita dominio público ni webhook: el bot pregunta a Telegram cada pocos segundos.
 
 ---
 
@@ -252,7 +215,6 @@ src/
   analyze.js       prompts y normalización de lo que devuelve la IA, búsqueda
   ai.js            cliente compatible con OpenAI
   store.js         archivo JSON con escritura atómica, migraciones y respaldos
-  channels/        WhatsApp (Evolution API) y Telegram
 public/index.html  la app (un solo archivo, sin build)
 ```
 

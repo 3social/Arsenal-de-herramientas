@@ -4,7 +4,6 @@ const assert = require('node:assert');
 const { extractUrls, normalizeUrl, toolKey, platformOf } = require('../src/util');
 const { isPrivateIp } = require('../src/extract');
 const { parseJson } = require('../src/ai');
-const { parseEvolution } = require('../src/channels/whatsapp');
 const Store = require('../src/store');
 
 test('extrae links de un chat de WhatsApp', () => {
@@ -39,12 +38,6 @@ test('bloquea IPs internas', () => {
 test('lee JSON aunque venga envuelto', () => {
   assert.deepStrictEqual(parseJson('```json\n{"a":1}\n```'), { a: 1 });
   assert.deepStrictEqual(parseJson('Claro: {"a":2} listo'), { a: 2 });
-});
-
-test('entiende el webhook de Evolution API', () => {
-  const p = parseEvolution({ event: 'messages.upsert', data: { key: { remoteJid: '50688887777@s.whatsapp.net', fromMe: false }, message: { extendedTextMessage: { text: 'https://github.com/a/b' } } } });
-  assert.deepStrictEqual(p, { number: '50688887777', text: 'https://github.com/a/b', fromMe: false, event: 'messages.upsert' });
-  assert.strictEqual(parseEvolution({ data: { key: { remoteJid: '123@g.us' }, message: { conversation: 'x' } } }), null);
 });
 
 test('migra fichas de la versión anterior', () => {

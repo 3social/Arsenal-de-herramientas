@@ -1,7 +1,6 @@
 'use strict';
 // Toda la configuración sale de variables de entorno. Ver .env.example.
 
-const list = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 const bool = (v, d = false) => (v == null || v === '' ? d : /^(1|true|yes|si|sí|on)$/i.test(String(v)));
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== '' && v != null ? Number(v) : d);
 
@@ -38,19 +37,6 @@ const config = {
     apiKey: env.TRANSCRIBE_API_KEY || env.OPENAI_API_KEY || '',
     model: env.TRANSCRIBE_MODEL || 'whisper-1',
     maxSeconds: num(env.TRANSCRIBE_MAX_SECONDS, 600)
-  },
-  // Captura por Telegram (long polling, no necesita dominio público)
-  telegram: {
-    token: env.TELEGRAM_BOT_TOKEN || '',
-    allowed: list(env.TELEGRAM_ALLOWED_IDS)
-  },
-  // Captura por WhatsApp con Evolution API
-  whatsapp: {
-    secret: env.WHATSAPP_WEBHOOK_SECRET || '',
-    allowed: list(env.WHATSAPP_ALLOWED_NUMBERS).map(n => n.replace(/\D/g, '')),
-    evolutionUrl: (env.EVOLUTION_API_URL || '').replace(/\/+$/, ''),
-    evolutionKey: env.EVOLUTION_API_KEY || '',
-    instance: env.EVOLUTION_INSTANCE || ''
   },
   // Permite leer links a IPs privadas (solo para pruebas locales)
   allowPrivateUrls: bool(env.ALLOW_PRIVATE_URLS, false),
