@@ -23,6 +23,7 @@ Código abierto, en español, se instala en tu propio servidor en minutos y tus 
 - **Un video con 5 herramientas = 5 fichas.** Si el reel es tipo “5 IAs para…”, crea una ficha por cada una.
 - **Une duplicados.** Si tres videos distintos hablan de la misma herramienta, quedan en una sola ficha con los tres links como fuentes.
 - **Búsqueda con IA.** Escribe el problema y te responde con las herramientas de tu catálogo que sirven, por qué y cómo usarlas (incluso combos). También te dice qué tipo de herramienta te falta.
+- **Copiar para Claude.** Cada ficha arma un texto listo para pegar en Claude Code o claude.ai y probar, instalar o desplegar la herramienta.
 - **Estados:** por probar, probada, en uso, descartada. Más favoritas y notas por cliente o proyecto.
 - **Todo entra por la plataforma:** pegas el link y listo. Si quieres, también desde el botón *Compartir* de Android, un atajo de iPhone o un botón en la barra de favoritos, que solo abren la plataforma con el link puesto.
 - **Importa tu historial:** pega un chat de WhatsApp exportado completo y saca todos los links solo.
